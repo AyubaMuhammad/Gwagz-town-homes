@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Gwagz Town Housing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c5530;
+            --secondary: #73a580;
+            --accent: #e67e22;
+            --light: #f9f9f9;
+            --dark: #333;
+            --gray: #e0e0e0;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .login-logo i {
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .login-logo h1 {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .login-logo span {
+            color: var(--accent);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: var(--primary);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            transition: all 0.3s;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .sidebar-menu {
+            padding: 15px 0;
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--accent);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .card-icon.properties {
+            background: var(--primary);
+        }
+
+        .card-icon.users {
+            background: var(--accent);
+        }
+
+        .card-icon.views {
+            background: var(--success);
+        }
+
+        .card-icon.revenue {
+            background: var(--warning);
+        }
+
+        .card-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .card-change {
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        .card-change.negative {
+            color: var(--danger);
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a22;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        th {
+            background: #f8f9fa;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.published {
+            background: #e7f7ef;
+            color: var(--success);
+        }
+
+        .status.draft {
+            background: #fff4e6;
+            color: var(--warning);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 0.8rem;
+        }
+
+        .edit-btn {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* File Input Styling */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .file-input-button:hover {
+            background: #1e3a22;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Agent Cards */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .agent-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .agent-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .agent-info {
+            flex: 1;
+        }
+
+        .agent-info h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .agent-role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .agent-contact {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .agent-contact a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .agent-contact a:hover {
+            background: var(--accent);
+        }
+
+        /* Settings */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .setting-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .setting-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-card h3 i {
+            color: var(--accent);
+        }
+
+        /* Image Preview Styles */
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .image-preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 100px;
+            border: 2px solid var(--gray);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--danger);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            border: none;
+        }
+
+        .images-count {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Missing status select */
+        .form-group:has(#propertyStatus) {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar-header h2, .menu-item span {
+                display: none;
+            }
+            .main-content {
+                margin-left: 70px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .agents-grid, .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page (Initial View) -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Gwagz <span>Town</span></h1>
+                </div>
+                <h2>Admin Login</h2>
+                <p>Enter your credentials to access the admin panel</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden Initially) -->
+    <div class="admin-panel" id="adminPanel">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-home"></i>
+                <h2>Gwagz Town Admin</h2>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-tab="properties">
+                    <i class="fas fa-home"></i>
+                    <span>Properties</span>
+                </div>
+                <div class="menu-item" data-tab="agents">
+                    <i class="fas fa-users"></i>
+                    <span>Agents</span>
+                </div>
+                <div class="menu-item" data-tab="inquiries">
+                    <i class="fas fa-envelope"></i>
+                    <span>Inquiries</span>
+                </div>
+                <div class="menu-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+                <div class="menu-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="pageTitle">Admin Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <span>Admin User</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Properties</div>
+                            <div class="card-icon properties">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                        <div class="card-value" id="totalProperties">0</div>
+                        <div class="card-change">+0 this month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Published Properties</div>
+                            <div class="card-icon users">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                        <div class="card-value" id="publishedProperties">0</div>
+                        <div class="card-change">+0 this week</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Agents</div>
+                            <div class="card-icon views">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="card-value" id="totalAgents">0</div>
+                        <div class="card-change">+0 from last month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Value</div>
+                            <div class="card-icon revenue">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="card-value" id="totalValue">₦0</div>
+                        <div class="card-change">+0% from last quarter</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Properties</h2>
+                    </div>
+                    <div id="recentProperties">
+                        <p>No properties added yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Tab -->
+            <div class="tab-content" id="properties">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Properties Management</h2>
+                        <button class="btn btn-primary" id="addPropertyBtn">
+                            <i class="fas fa-plus"></i> Add New Property
+                        </button>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <div class="tab active" data-tab="properties-list">All Properties</div>
+                        <div class="tab" data-tab="add-property">Add Property</div>
+                    </div>
+
+                    <!-- Properties List Tab -->
+                    <div class="tab-content active" id="properties-list">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Title</th>
+                                        <th>Location</th>
+                                        <th>Price (NGN)</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Date Added</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="propertiesTable">
+                                    <!-- Properties will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            <div class="empty-state" id="emptyPropertiesState">
+                                <i class="fas fa-home"></i>
+                                <h3>No Properties Added Yet</h3>
+                                <p>Add your first property using the "Add Property" tab.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Property Tab -->
+                    <div class="tab-content" id="add-property">
+                        <form id="propertyForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="propertyTitle">Property Title *</label>
+                                    <input type="text" id="propertyTitle" placeholder="e.g., Modern 3-Bedroom Apartment" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="propertyPrice">Price (NGN) *</label>
+                                    <input type="number" id="propertyPrice" placeholder="e.g., 2500000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="propertyType">Property Type *</label>
+                                    <select id="propertyType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="apartment">Apartment</option>
+                                        <option value="duplex">Duplex</option>
+                                        <option value="bungalow">Bungalow</option>
+                                        <option value="terraced">Terraced House</option>
+                                        <option value="commercial">Commercial</option>
+                                        <option value="land">Land</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="propertyLocation">Location *</label>
+                                    <select id="propertyLocation" required>
+                                        <option value="">Select Location</option>
+                                        <option value="Phase 1">Phase 1</option>
+                                        <option value="Phase 2">Phase 2</option>
+                                        <option value="Phase 3">Phase 3</option>
+                                        <option value="New Kutunku">New Kutunku</option>
+                                        <option value="Old kutunku">Old kutunku</option>
+                                        <option value="Tungan maji central">Tungan maji central</option>
+                                        <option value="Anguwan pawa">Anguwan pawa</option>
+                                        <option value="Zuba central">Zuba central</option>
+                                        <option value="Zuba Fruit market area">Zuba Fruit market area</option>
+                                        <option value="Gwako Village">Gwako Village</option>
+                                        <option value="Gwoko central">Gwoko central</option>
+                                        <option value="UniAbuja main campus">UniAbuja main campus</option>
+                                        <option value="UniAbuja staff quarters">UniAbuja staff quarters</option>
+                                        <option value="Paiko/Paiko-Kore">Paiko/Paiko-Kore</option>
+                                        <option value="Dobi">Dobi</option>
+                                        <option value="Ibwa">Ibwa</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bedrooms">Bedrooms</label>
+                                    <select id="bedrooms">
+                                        <option value="0">Not Applicable</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bathrooms">Bathrooms</label>
+                                    <select id="bathrooms">
+                                        <option value="0">Not Applicable</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="propertyDescription">Description *</label>
+                                <textarea id="propertyDescription" placeholder="Describe the property in detail..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Property Images * (Multiple allowed)</label>
+                                <div class="file-input-wrapper">
+                                    <div class="file-input-button">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Choose Property Images</span>
+                                    </div>
+                                    <input type="file" id="propertyImages" accept="image/*" multiple>
+                                </div>
+                                <div class="file-name" id="propertyImagesNames">No files chosen</div>
+                                <small style="color: #666; margin-top: 5px; display: block;">
+                                    Supported formats: JPG, PNG, WebP. Max size: 5MB each. You can select multiple images.
+                                </small>
+                                <div class="image-preview-container" id="propertyImagesPreview">
+                                    <!-- Images will be previewed here -->
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="propertyStatus">Status *</label>
+                                <select id="propertyStatus" required>
+                                    <option value="published">Published</option>
+                                    <option value="draft">Draft</option>
+                                </select>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-danger" id="cancelPropertyBtn">Cancel</button>
+                                <button type="submit" class="btn btn-success">Save Property</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agents Tab -->
+            <div class="tab-content" id="agents">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Agents Management</h2>
+                        <button class="btn btn-primary" id="addAgentBtn">
+                            <i class="fas fa-plus"></i> Add New Agent
+                        </button>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <div class="tab active" data-tab="agents-list">All Agents</div>
+                        <div class="tab" data-tab="add-agent">Add Agent</div>
+                    </div>
+
+                    <!-- Agents List Tab -->
+                    <div class="tab-content active" id="agents-list">
+                        <div class="agents-grid" id="agentsGrid">
+                            <!-- Agents will be populated by JavaScript -->
+                        </div>
+                        <div class="empty-state" id="emptyAgentsState">
+                            <i class="fas fa-users"></i>
+                            <h3>No Agents Added Yet</h3>
+                            <p>Add your first agent using the "Add Agent" tab.</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Agent Tab -->
+                    <div class="tab-content" id="add-agent">
+                        <form id="agentForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="agentName">Full Name *</label>
+                                    <input type="text" id="agentName" placeholder="e.g., John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="agentRole">Role *</label>
+                                    <input type="text" id="agentRole" placeholder="e.g., Senior Real Estate Agent" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="agentEmail">Email *</label>
+                                    <input type="email" id="agentEmail" placeholder="e.g., john@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="agentPhone">Phone *</label>
+                                    <input type="tel" id="agentPhone" placeholder="e.g., +234 801 234 5678" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="agentDescription">Description *</label>
+                                <textarea id="agentDescription" placeholder="Describe the agent's experience and specialties..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Agent Photo *</label>
+                                <div class="file-input-wrapper">
+                                    <div class="file-input-button">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Choose Agent Photo</span>
+                                    </div>
+                                    <input type="file" id="agentImage" accept="image/*" required>
+                                </div>
+                                <div class="file-name" id="agentImageName">No file chosen</div>
+                                <small style="color: #666; margin-top: 5px; display: block;">
+                                    Supported formats: JPG, PNG, WebP. Max size: 5MB
+                                </small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-danger" id="cancelAgentBtn">Cancel</button>
+                                <button type="submit" class="btn btn-success">Save Agent</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inquiries Tab -->
+            <div class="tab-content" id="inquiries">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Inquiries Management</h2>
+                    </div>
+                    <div class="empty-state">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Inquiries Management</h3>
+                        <p>Inquiry management functionality will be implemented here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3><i class="fas fa-user-cog"></i> Admin Settings</h3>
+                            <form id="adminSettingsForm">
+                                <div class="form-group">
+                                    <label for="adminName">Admin Name</label>
+                                    <input type="text" id="adminName" placeholder="Enter admin name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminEmail">Admin Email</label>
+                                    <input type="email" id="adminEmail" placeholder="Enter admin email">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Admin Settings</button>
+                            </form>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-globe"></i> Website Settings</h3>
+                            <form id="websiteSettingsForm">
+                                <div class="form-group">
+                                    <label for="siteTitle">Website Title</label>
+                                    <input type="text" id="siteTitle" placeholder="Enter website title">
+                                </div>
+                                <div class="form-group">
+                                    <label for="siteDescription">Website Description</label>
+                                    <textarea id="siteDescription" placeholder="Enter website description"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Website Settings</button>
+                            </form>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                            <form id="notificationSettingsForm">
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="emailNotifications"> Email Notifications
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="smsNotifications"> SMS Notifications
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="newPropertyAlerts"> New Property Alerts
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Management
+        let properties = JSON.parse(localStorage.getItem('gwagzTownProperties')) || [];
+        let agents = JSON.parse(localStorage.getItem('gwagzTownAgents')) || [];
+        let settings = JSON.parse(localStorage.getItem('gwagzSettings')) || {
+            adminName: 'Admin User',
+            adminEmail: 'admin@gwagztown.com',
+            siteTitle: 'Gwagz Town Housing',
+            siteDescription: 'Find Your Dream Home in Gwagwalada',
+            emailNotifications: true,
+            smsNotifications: false,
+            newPropertyAlerts: true
+        };
+        
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const adminPanel = document.getElementById('adminPanel');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const tabs = document.querySelectorAll('.tab');
+        
+        // Properties elements
+        const propertiesTable = document.getElementById('propertiesTable');
+        const emptyPropertiesState = document.getElementById('emptyPropertiesState');
+        const propertyForm = document.getElementById('propertyForm');
+        const addPropertyBtn = document.getElementById('addPropertyBtn');
+        const cancelPropertyBtn = document.getElementById('cancelPropertyBtn');
+        const propertyImagesInput = document.getElementById('propertyImages');
+        const propertyImagesNames = document.getElementById('propertyImagesNames');
+        const propertyImagesPreview = document.getElementById('propertyImagesPreview');
+        
+        // Agents elements
+        const agentsGrid = document.getElementById('agentsGrid');
+        const emptyAgentsState = document.getElementById('emptyAgentsState');
+        const agentForm = document.getElementById('agentForm');
+        const addAgentBtn = document.getElementById('addAgentBtn');
+        const cancelAgentBtn = document.getElementById('cancelAgentBtn');
+        const agentImageInput = document.getElementById('agentImage');
+        const agentImageName = document.getElementById('agentImageName');
+        
+        // Settings elements
+        const adminSettingsForm = document.getElementById('adminSettingsForm');
+        const websiteSettingsForm = document.getElementById('websiteSettingsForm');
+        const notificationSettingsForm = document.getElementById('notificationSettingsForm');
+        
+        // Dashboard elements
+        const pageTitle = document.getElementById('pageTitle');
+        const totalProperties = document.getElementById('totalProperties');
+        const publishedProperties = document.getElementById('publishedProperties');
+        const totalAgents = document.getElementById('totalAgents');
+        const totalValue = document.getElementById('totalValue');
+        const recentProperties = document.getElementById('recentProperties');
+
+        // Function to convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Function to remove image from selection
+        function removeImageFromSelection(index) {
+            const dt = new DataTransfer();
+            const input = document.getElementById('propertyImages');
+            const files = Array.from(input.files);
+            
+            // Remove file at index
+            files.splice(index, 1);
+            
+            // Add remaining files back to DataTransfer
+            files.forEach(file => dt.items.add(file));
+            
+            // Update input files
+            input.files = dt.files;
+            
+            // Trigger change event to update preview
+            const event = new Event('change');
+            input.dispatchEvent(event);
+        }
+
+        // Initialize the admin panel
+        function initAdminPanel() {
+            loadSettings();
+            updateDashboard();
+            updatePropertiesTable();
+            updateAgentsGrid();
+            setupEventListeners();
+        }
+
+        // Load settings into forms
+        function loadSettings() {
+            document.getElementById('adminName').value = settings.adminName || '';
+            document.getElementById('adminEmail').value = settings.adminEmail || '';
+            document.getElementById('siteTitle').value = settings.siteTitle || '';
+            document.getElementById('siteDescription').value = settings.siteDescription || '';
+            document.getElementById('emailNotifications').checked = settings.emailNotifications || false;
+            document.getElementById('smsNotifications').checked = settings.smsNotifications || false;
+            document.getElementById('newPropertyAlerts').checked = settings.newPropertyAlerts || false;
+        }
+
+        // Update dashboard statistics
+        function updateDashboard() {
+            const totalProps = properties.length;
+            const published = properties.filter(p => p.status === 'published').length;
+            const totalAgentsCount = agents.length;
+            const value = properties.reduce((sum, prop) => sum + parseInt(prop.price || 0), 0);
+            
+            totalProperties.textContent = totalProps;
+            publishedProperties.textContent = published;
+            totalAgents.textContent = totalAgentsCount;
+            totalValue.textContent = `₦${value.toLocaleString('en-NG')}`;
+            
+            // Update recent properties
+            if (properties.length === 0) {
+                recentProperties.innerHTML = '<p>No properties added yet.</p>';
+            } else {
+                const recent = properties.slice(-3).reverse();
+                recentProperties.innerHTML = recent.map(prop => `
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 10px; border-bottom: 1px solid #eee;">
+                        <img src="${prop.images ? prop.images[0] : prop.image}" alt="${prop.title}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                        <div>
+                            <strong>${prop.title}</strong>
+                            <div style="color: #666; font-size: 0.9rem;">${prop.location} • ₦${parseInt(prop.price || 0).toLocaleString('en-NG')}</div>
+                            <span class="status ${prop.status}" style="font-size: 0.7rem;">${prop.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update properties table
+        function updatePropertiesTable() {
+            propertiesTable.innerHTML = '';
+            
+            if (properties.length === 0) {
+                emptyPropertiesState.style.display = 'block';
+                return;
+            }
+            
+            emptyPropertiesState.style.display = 'none';
+            
+            properties.forEach((property, index) => {
+                const row = document.createElement('tr');
+                // Get first image for preview
+                const firstImage = property.images ? property.images[0] : property.image;
+                row.innerHTML = `
+                    <td>
+                        <img src="${firstImage}" alt="${property.title}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                    </td>
+                    <td>${property.title}</td>
+                    <td>${property.location}</td>
+                    <td>₦${parseInt(property.price || 0).toLocaleString('en-NG')}</td>
+                    <td>${property.type}</td>
+                    <td><span class="status ${property.status}">${property.status}</span></td>
+                    <td>${new Date(property.dateAdded).toLocaleDateString()}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" data-index="${index}">Edit</button>
+                        <button class="action-btn delete-btn" data-index="${index}">Delete</button>
+                    </td>
+                `;
+                propertiesTable.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    editProperty(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteProperty(index);
+                });
+            });
+        }
+
+        // Update agents grid
+        function updateAgentsGrid() {
+            agentsGrid.innerHTML = '';
+            
+            if (agents.length === 0) {
+                emptyAgentsState.style.display = 'block';
+                return;
+            }
+            
+            emptyAgentsState.style.display = 'none';
+            
+            agents.forEach((agent, index) => {
+                const agentCard = document.createElement('div');
+                agentCard.className = 'agent-card';
+                agentCard.innerHTML = `
+                    <img src="${agent.image}" alt="${agent.name}" class="agent-image">
+                    <div class="agent-info">
+                        <h3>${agent.name}</h3>
+                        <div class="agent-role">${agent.role}</div>
+                        <p>${agent.description}</p>
+                        <div class="agent-contact">
+                            <a href="tel:${agent.phone}"><i class="fas fa-phone"></i></a>
+                            <a href="mailto:${agent.email}"><i class="fas fa-envelope"></i></a>
+                            <a href="https://wa.me/${agent.phone.replace(/\D/g, '')}" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn edit-btn" data-index="${index}">Edit</button>
+                        <button class="action-btn delete-btn" data-index="${index}">Delete</button>
+                    </div>
+                `;
+                agentsGrid.appendChild(agentCard);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.agent-card .edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    editAgent(index);
+                });
+            });
+            
+            document.querySelectorAll('.agent-card .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteAgent(index);
+                });
+            });
+        }
+
+        // Add a new property
+        async function addProperty(propertyData) {
+            properties.push(propertyData);
+            localStorage.setItem('gwagzTownProperties', JSON.stringify(properties));
+            updateDashboard();
+            updatePropertiesTable();
+            
+            // Reset form and switch back to properties list
+            propertyForm.reset();
+            propertyImagesNames.textContent = 'No files chosen';
+            propertyImagesPreview.innerHTML = '';
+            switchToTab('properties-list');
+            
+            alert('Property added successfully!');
+        }
+
+        // Edit a property
+        function editProperty(index) {
+            const property = properties[index];
+            
+            // Pre-fill the form with property data
+            document.getElementById('propertyTitle').value = property.title;
+            document.getElementById('propertyPrice').value = property.price;
+            document.getElementById('propertyType').value = property.type;
+            document.getElementById('propertyLocation').value = property.location;
+            document.getElementById('bedrooms').value = property.bedrooms || 0;
+            document.getElementById('bathrooms').value = property.bathrooms || 0;
+            document.getElementById('propertyDescription').value = property.description;
+            document.getElementById('propertyStatus').value = property.status;
+            
+            // Show existing images
+            const images = property.images || [property.image];
+            propertyImagesPreview.innerHTML = '';
+            propertyImagesNames.textContent = `${images.length} existing image(s)`;
+            
+            images.forEach((imgData, imgIndex) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'image-preview-item';
+                previewItem.innerHTML = `
+                    <img src="${imgData}" alt="Existing image ${imgIndex + 1}">
+                    <button type="button" class="remove-image" data-index="${imgIndex}">&times;</button>
+                `;
+                propertyImagesPreview.appendChild(previewItem);
+                
+                // Add remove functionality for existing images
+                previewItem.querySelector('.remove-image').addEventListener('click', function() {
+                    // For existing images, we'll handle this differently
+                    const propertyIndex = propertyForm.dataset.editingIndex;
+                    const imgIdx = parseInt(this.getAttribute('data-index'));
+                    removeExistingImage(propertyIndex, imgIdx);
+                });
+            });
+            
+            // Switch to add property tab
+            switchToTab('add-property');
+            
+            // Store the index for updating
+            propertyForm.dataset.editingIndex = index;
+        }
+
+        // Remove existing image
+        function removeExistingImage(propertyIndex, imageIndex) {
+            const property = properties[propertyIndex];
+            if (!property) return;
+            
+            const images = property.images || [property.image];
+            images.splice(imageIndex, 1);
+            
+            if (images.length === 0) {
+                // If no images left, remove the property
+                alert('A property must have at least one image. Please add new images before removing the last one.');
+                return;
+            }
+            
+            // Update the property
+            if (property.images) {
+                property.images = images;
+            } else {
+                property.image = images[0];
+                if (images.length > 1) {
+                    property.images = images;
+                }
+            }
+            
+            localStorage.setItem('gwagzTownProperties', JSON.stringify(properties));
+            
+            // Update the edit form
+            if (propertyForm.dataset.editingIndex == propertyIndex) {
+                editProperty(propertyIndex);
+            }
+        }
+
+        // Delete a property
+        function deleteProperty(index, showAlert = true) {
+            const property = properties[index];
+            if (!showAlert || confirm(`Are you sure you want to delete "${property.title}"?`)) {
+                properties.splice(index, 1);
+                localStorage.setItem('gwagzTownProperties', JSON.stringify(properties));
+                updateDashboard();
+                updatePropertiesTable();
+                
+                if (showAlert) {
+                    alert(`Property "${property.title}" deleted successfully!`);
+                }
+            }
+        }
+
+        // Add a new agent
+        async function addAgent(agentData) {
+            agents.push(agentData);
+            localStorage.setItem('gwagzTownAgents', JSON.stringify(agents));
+            updateDashboard();
+            updateAgentsGrid();
+            
+            // Reset form and switch back to agents list
+            agentForm.reset();
+            agentImageName.textContent = 'No file chosen';
+            switchToTab('agents-list');
+            
+            alert('Agent added successfully!');
+        }
+
+        // Edit an agent
+        function editAgent(index) {
+            const agent = agents[index];
+            
+            // Pre-fill the form with agent data
+            document.getElementById('agentName').value = agent.name;
+            document.getElementById('agentRole').value = agent.role;
+            document.getElementById('agentEmail').value = agent.email;
+            document.getElementById('agentPhone').value = agent.phone;
+            document.getElementById('agentDescription').value = agent.description;
+            agentImageName.textContent = 'Current image will be kept';
+            
+            // Switch to add agent tab
+            switchToTab('add-agent');
+            
+            // Store the index for updating
+            agentForm.dataset.editingIndex = index;
+        }
+
+        // Delete an agent
+        function deleteAgent(index, showAlert = true) {
+            const agent = agents[index];
+            if (!showAlert || confirm(`Are you sure you want to delete "${agent.name}"?`)) {
+                agents.splice(index, 1);
+                localStorage.setItem('gwagzTownAgents', JSON.stringify(agents));
+                updateDashboard();
+                updateAgentsGrid();
+                
+                if (showAlert) {
+                    alert(`Agent "${agent.name}" deleted successfully!`);
+                }
+            }
+        }
+
+        // Save settings
+        function saveSettings() {
+            settings.adminName = document.getElementById('adminName').value;
+            settings.adminEmail = document.getElementById('adminEmail').value;
+            settings.siteTitle = document.getElementById('siteTitle').value;
+            settings.siteDescription = document.getElementById('siteDescription').value;
+            settings.emailNotifications = document.getElementById('emailNotifications').checked;
+            settings.smsNotifications = document.getElementById('smsNotifications').checked;
+            settings.newPropertyAlerts = document.getElementById('newPropertyAlerts').checked;
+            
+            localStorage.setItem('gwagzSettings', JSON.stringify(settings));
+            alert('Settings saved successfully!');
+        }
+
+        // Switch between tabs
+        function switchToTab(tabId) {
+            // Find the parent section to scope the tab switching
+            const parentSection = document.getElementById(tabId).closest('.content-section');
+            
+            if (parentSection) {
+                // Update tabs within the parent section
+                const tabsInSection = parentSection.querySelectorAll('.tab');
+                tabsInSection.forEach(tab => tab.classList.remove('active'));
+                parentSection.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                
+                // Update tab contents within the parent section
+                const tabContentsInSection = parentSection.querySelectorAll('.tab-content');
+                tabContentsInSection.forEach(content => content.classList.remove('active'));
+                parentSection.querySelector(`#${tabId}`).classList.add('active');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Menu item clicks
+            menuItems.forEach(item => {
+                if (!item.id) { // Exclude logout button
+                    item.addEventListener('click', function() {
+                        const tabId = this.getAttribute('data-tab');
+                        
+                        // Update active menu item
+                        menuItems.forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Update page title
+                        pageTitle.textContent = this.querySelector('span').textContent;
+                        
+                        // Show corresponding tab content
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        document.getElementById(tabId).classList.add('active');
+                    });
+                }
+            });
+            
+            // Tab clicks - for property and agent management tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchToTab(tabId);
+                });
+            });
+            
+            // Multiple images input change handler
+            propertyImagesInput.addEventListener('change', function() {
+                propertyImagesPreview.innerHTML = '';
+                const files = Array.from(this.files);
+                
+                if (files.length === 0) {
+                    propertyImagesNames.textContent = 'No files chosen';
+                    return;
+                }
+                
+                propertyImagesNames.textContent = `${files.length} file(s) selected`;
+                
+                // Preview images
+                files.forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'image-preview-item';
+                        previewItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview ${index + 1}">
+                            <button type="button" class="remove-image" data-index="${index}">&times;</button>
+                        `;
+                        propertyImagesPreview.appendChild(previewItem);
+                        
+                        // Add remove functionality
+                        previewItem.querySelector('.remove-image').addEventListener('click', function() {
+                            removeImageFromSelection(index);
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+            
+            // Agent image input change handler
+            agentImageInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    agentImageName.textContent = this.files[0].name;
+                } else {
+                    agentImageName.textContent = 'No file chosen';
+                }
+            });
+            
+            // Add property button
+            addPropertyBtn.addEventListener('click', function() {
+                propertyForm.reset();
+                propertyImagesNames.textContent = 'No files chosen';
+                propertyImagesPreview.innerHTML = '';
+                delete propertyForm.dataset.editingIndex;
+                switchToTab('add-property');
+            });
+            
+            // Cancel property button
+            cancelPropertyBtn.addEventListener('click', function() {
+                propertyForm.reset();
+                propertyImagesNames.textContent = 'No files chosen';
+                propertyImagesPreview.innerHTML = '';
+                delete propertyForm.dataset.editingIndex;
+                switchToTab('properties-list');
+            });
+            
+            // Property form submission
+            propertyForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Check if we're editing or adding new
+                const isEditing = propertyForm.dataset.editingIndex !== undefined;
+                
+                // Get existing images if editing
+                let existingImages = [];
+                if (isEditing) {
+                    const existingProperty = properties[propertyForm.dataset.editingIndex];
+                    existingImages = existingProperty.images || [existingProperty.image];
+                }
+                
+                // Check if files are selected or if we have existing images
+                const hasNewImages = propertyImagesInput.files.length > 0;
+                const hasExistingImages = existingImages.length > 0;
+                
+                if (!hasNewImages && !hasExistingImages && !isEditing) {
+                    alert('Please select at least one property image');
+                    return;
+                }
+                
+                let imageDataArray = [];
+                
+                // Process new images if any
+                if (hasNewImages) {
+                    try {
+                        const files = Array.from(propertyImagesInput.files);
+                        for (let file of files) {
+                            const base64Data = await fileToBase64(file);
+                            imageDataArray.push(base64Data);
+                        }
+                    } catch (error) {
+                        alert('Error uploading images. Please try again.');
+                        return;
+                    }
+                } else if (isEditing) {
+                    // Keep existing images when editing
+                    imageDataArray = existingImages;
+                }
+                
+                const propertyData = {
+                    id: isEditing ? properties[propertyForm.dataset.editingIndex].id : Date.now(),
+                    title: document.getElementById('propertyTitle').value,
+                    price: parseInt(document.getElementById('propertyPrice').value),
+                    type: document.getElementById('propertyType').value,
+                    location: document.getElementById('propertyLocation').value,
+                    bedrooms: parseInt(document.getElementById('bedrooms').value),
+                    bathrooms: parseInt(document.getElementById('bathrooms').value),
+                    description: document.getElementById('propertyDescription').value,
+                    images: imageDataArray, // Store as array
+                    status: document.getElementById('propertyStatus').value,
+                    dateAdded: isEditing ? 
+                        properties[propertyForm.dataset.editingIndex].dateAdded : 
+                        new Date().toISOString()
+                };
+                
+                if (isEditing) {
+                    // Update existing property
+                    properties[propertyForm.dataset.editingIndex] = propertyData;
+                    localStorage.setItem('gwagzTownProperties', JSON.stringify(properties));
+                    updateDashboard();
+                    updatePropertiesTable();
+                    propertyForm.reset();
+                    propertyImagesNames.textContent = 'No files chosen';
+                    propertyImagesPreview.innerHTML = '';
+                    delete propertyForm.dataset.editingIndex;
+                    switchToTab('properties-list');
+                    alert('Property updated successfully!');
+                } else {
+                    // Add new property
+                    await addProperty(propertyData);
+                }
+            });
+            
+            // Add agent button
+            addAgentBtn.addEventListener('click', function() {
+                agentForm.reset();
+                agentImageName.textContent = 'No file chosen';
+                delete agentForm.dataset.editingIndex;
+                switchToTab('add-agent');
+            });
+            
+            // Cancel agent button
+            cancelAgentBtn.addEventListener('click', function() {
+                agentForm.reset();
+                agentImageName.textContent = 'No file chosen';
+                delete agentForm.dataset.editingIndex;
+                switchToTab('agents-list');
+            });
+            
+            // Agent form submission
+            agentForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Check if file is selected or if we're editing
+                const isEditing = agentForm.dataset.editingIndex !== undefined;
+                
+                if (agentImageInput.files.length === 0 && !isEditing) {
+                    alert('Please select an agent photo');
+                    return;
+                }
+                
+                let imageData;
+                if (agentImageInput.files.length > 0) {
+                    // Convert new image to base64
+                    try {
+                        imageData = await fileToBase64(agentImageInput.files[0]);
+                    } catch (error) {
+                        alert('Error uploading image. Please try again.');
+                        return;
+                    }
+                } else if (isEditing) {
+                    // Keep existing image when editing
+                    const existingAgent = agents[agentForm.dataset.editingIndex];
+                    imageData = existingAgent.image;
+                }
+                
+                const agentData = {
+                    id: isEditing ? agents[agentForm.dataset.editingIndex].id : Date.now(),
+                    name: document.getElementById('agentName').value,
+                    role: document.getElementById('agentRole').value,
+                    email: document.getElementById('agentEmail').value,
+                    phone: document.getElementById('agentPhone').value,
+                    description: document.getElementById('agentDescription').value,
+                    image: imageData,
+                    dateAdded: isEditing ? 
+                        agents[agentForm.dataset.editingIndex].dateAdded : 
+                        new Date().toISOString()
+                };
+                
+                if (isEditing) {
+                    // Update existing agent
+                    agents[agentForm.dataset.editingIndex] = agentData;
+                    localStorage.setItem('gwagzTownAgents', JSON.stringify(agents));
+                    updateDashboard();
+                    updateAgentsGrid();
+                    agentForm.reset();
+                    agentImageName.textContent = 'No file chosen';
+                    delete agentForm.dataset.editingIndex;
+                    switchToTab('agents-list');
+                    alert('Agent updated successfully!');
+                } else {
+                    // Add new agent
+                    await addAgent(agentData);
+                }
+            });
+            
+            // Settings forms submission
+            adminSettingsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSettings();
+            });
+            
+            websiteSettingsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSettings();
+            });
+            
+            notificationSettingsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSettings();
+            });
+            
+            // Logout button
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    adminPanel.style.display = 'none';
+                    loginPage.style.display = 'flex';
+                }
+            });
+        }
+
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (in real app, this would be server-side)
+            if (username === 'admin' && password === 'admin123') {
+                loginPage.style.display = 'none';
+                adminPanel.style.display = 'block';
+                initAdminPanel();
+            } else {
+                alert('Invalid credentials! Try: admin / admin123');
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show login page by default
+            loginPage.style.display = 'flex';
+            adminPanel.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

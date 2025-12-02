@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gwagz Town Housing - Find Your Dream Home in Gwagwalada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c5530;
+            --secondary: #73a580;
+            --accent: #e67e22;
+            --light: #f9f9f9;
+            --dark: #333;
+            --gray: #e0e0e0;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d35400;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1073&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: white;
+            padding: 25px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        /* Property Listings */
+        .listings {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-price {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .property-details {
+            padding: 20px;
+        }
+
+        .property-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+            padding: 10px 0;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature i {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .feature span {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .property-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Agents Section */
+        .agents {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .agent-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .agent-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .agent-details {
+            padding: 20px;
+        }
+
+        .agent-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .agent-details .role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .agent-contact {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .agent-contact a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .agent-contact a:hover {
+            background: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 80px 0;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            .hamburger {
+                display: flex;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .filter-container {
+                flex-direction: column;
+            }
+
+            .filter-actions {
+                justify-content: center;
+            }
+
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        /* Add Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    margin: 50px auto;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 8px;
+    overflow: hidden;
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.property-modal-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.property-modal-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--gray);
+    border-bottom: 1px solid var(--gray);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-item i {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+/* Contact Form Modal */
+.contact-form-modal .modal-content {
+    max-width: 600px;
+}
+
+.contact-form-modal .form-group {
+    margin-bottom: 15px;
+}
+
+.contact-form-modal label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.contact-form-modal input,
+.contact-form-modal textarea,
+.contact-form-modal select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.contact-form-modal textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.property-info-contact {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+/* Success Message */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    text-align: center;
+    display: none;
+}
+
+
+/* Responsive updates for mobile */
+@media (max-width: 768px) {
+    .property-actions {
+        flex-direction: column;
+    }
+    
+    .property-actions .btn {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+    
+    .modal-body {
+        max-height: 80vh;
+    }
+    
+    .property-modal-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Image Gallery Styles */
+.image-gallery {
+    margin-top: 20px;
+}
+
+.thumbnail-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.thumbnail:hover {
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+.thumbnail.active {
+    border-color: var(--primary);
+}
+
+.images-count-badge {
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Gwagz <span>Town</span> Housing</h1>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <nav id="navMenu">
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="properties">Properties</a></li>
+                        <li><a href="#" class="nav-link" data-page="agents">Agents</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h2>Find Your Dream Home in Gwagwalada</h2>
+                <p>Discover the perfect property that matches your lifestyle and budget in Gwagwalada's most desirable neighborhoods.</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by location, property type, or keyword...">
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filters">
+            <div class="container">
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="location">Location</label>
+                        <select id="location">
+                            <option value="">All Locations</option>
+                            <option value="Phase 1">Phase 1</option>
+                            <option value="Phase 2">Phase 2</option>
+                            <option value="Phase 3">Phase 3</option>
+                            <option value="New Kutunku">New Kutunku</option>
+                            <option value="Old kutunku">Old kutunku</option>
+                            <option value="Tungan maji central">Tungan maji central</option>
+                            <option value="Anguwan pawa">Anguwan pawa</option>
+                            <option value="Zuba central">Zuba central</option>
+                            <option value="Zuba Fruit market area">Zuba Fruit market area</option>
+                            <option value="Gwako Village">Gwako Village</option>
+                            <option value="Gwoko central">Gwoko central</option>
+                            <option value="UniAbuja main campus">UniAbuja main campus</option>
+                            <option value="UniAbuja staff quarters">UniAbuja staff quarters</option>
+                            <option value="Paiko/Paiko-Kore">Paiko/Paiko-Kore</option>
+                            <option value="Dobi">Dobi</option>
+                            <option value="Ibwa">Ibwa</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-range">Price Range (NGN)</label>
+                        <select id="price-range">
+                            <option value="">Any Price</option>
+                            <option value="0-500000">Below ₦500,000</option>
+                            <option value="500000-1000000">₦500,000 - ₦1,000,000</option>
+                            <option value="1000000-3000000">₦1,000,000 - ₦3,000,000</option>
+                            <option value="3000000-5000000">₦3,000,000 - ₦5,000,000</option>
+                            <option value="5000000+">Above ₦5,000,000</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="property-type">Property Type</label>
+                        <select id="property-type">
+                            <option value="">All Types</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="duplex">Duplex</option>
+                            <option value="bungalow">Bungalow</option>
+                            <option value="terraced">Terraced House</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <select id="bedrooms">
+                            <option value="">Any</option>
+                            <option value="1">1 Bedroom</option>
+                            <option value="2">2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4+ Bedrooms</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+                        <button class="btn btn-outline" id="resetFiltersBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Property Listings -->
+        <div class="listings">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Properties in Gwagwalada</h2>
+                    <p>Explore our handpicked selection of premium properties in Gwagwalada</p>
+                </div>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- Empty State - No Properties -->
+                    <div class="empty-state">
+                        <i class="fas fa-home"></i>
+                        <h3>No Properties Available Yet</h3>
+                        <p>We're working on adding amazing properties in Gwagwalada. Check back soon!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+<section id="properties" class="page-section">
+    <div class="listings">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Properties</h2>
+                <p>Browse our complete collection of properties in Gwagwalada</p>
+            </div>
+            <div class="properties-grid" id="propertiesGridAll">
+                <!-- Properties will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Agents Section -->
+    <section id="agents" class="page-section">
+        <div class="agents">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Trusted Agents</h2>
+                    <p>Meet our team of experienced real estate professionals</p>
+                </div>
+                <div class="agents-grid">
+                    <!-- Agent 1 -->
+                    <div class="agent-card">
+                        <div class="agent-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80');"></div>
+                        <div class="agent-details">
+                            <h3>Chinedu Okoro</h3>
+                            <div class="role">Senior Real Estate Agent</div>
+                            <p>With over 10 years of experience in Gwagwalada real estate, Chinedu knows the market inside out.</p>
+                            <div class="agent-contact">
+                                <a href="#"><i class="fas fa-phone"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent 2 -->
+                    <div class="agent-card">
+                        <div class="agent-image" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80');"></div>
+                        <div class="agent-details">
+                            <h3>Amina Bello</h3>
+                            <div class="role">Property Consultant</div>
+                            <p>Amina specializes in luxury properties and has helped numerous clients find their dream homes.</p>
+                            <div class="agent-contact">
+                                <a href="#"><i class="fas fa-phone"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent 3 -->
+                    <div class="agent-card">
+                        <div class="agent-image" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                        <div class="agent-details">
+                            <h3>Emeka Nwosu</h3>
+                            <div class="role">Commercial Property Specialist</div>
+                            <p>Emeka focuses on commercial real estate and investment properties with high ROI potential.</p>
+                            <div class="agent-contact">
+                                <a href="#"><i class="fas fa-phone"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="page-section">
+        <div class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Gwagz Town Housing</h2>
+                    <p>Your trusted partner in Gwagwalada real estate</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Story</h3>
+                        <p>Founded in 2025, Gwagz Town Housing has been at the forefront of real estate services in Gwagwalada and surrounding areas. We started with a simple mission: to make finding a home in Gwagwalada easy, transparent, and stress-free.</p>
+                        
+                        <h3>Our Mission</h3>
+                        <p>To connect people with their perfect properties while providing exceptional service and building lasting relationships with our clients. We believe everyone deserves a place they can call home.</p>
+                        
+                        <h3>Why Choose Us?</h3>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Extensive knowledge of the Gwagwalada property market</li>
+                            <li>Verified and carefully vetted properties</li>
+                            <li>Professional and experienced agents</li>
+                            <li>Transparent pricing with no hidden fees</li>
+                            <li>Personalized service tailored to your needs</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1073&q=80" alt="About Gwagz Town Housing">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="page-section">
+        <div class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our team for any inquiries</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Our Office</h3>
+                                <p>123 Housing Estate, Gwagwalada, Abuja</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone Number</h3>
+                                <p>+234 801 234 5678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email Address</h3>
+                                <p>info@gwagztownhousing.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Working Hours</h3>
+                                <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Gwagz Town Housing</h3>
+                    <p>Your trusted partner for finding the perfect home in Gwagwalada. We connect buyers and sellers with the best properties in the area.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="properties">Properties</a></li>
+                        <li><a href="#" class="nav-link" data-page="agents">Agents</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Property Types</h3>
+                    <ul>
+                        <li><a href="#">Apartments</a></li>
+                        <li><a href="#">Duplexes</a></li>
+                        <li><a href="#">Bungalows</a></li>
+                        <li><a href="#">Commercial Properties</a></li>
+                        <li><a href="#">Land for Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Housing Estate, Gwagwalada</li>
+                        <li><i class="fas fa-phone"></i> +234 801 234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@gwagztownhousing.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Gwagz Town Housing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+<!-- Property Detail Modal -->
+<div class="modal" id="propertyModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalPropertyTitle">Property Details</h2>
+            <button class="close-modal" onclick="closePropertyModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Main Image -->
+            <div id="mainPropertyImageContainer">
+                <img id="modalPropertyImage" src="" alt="Property Image" class="property-modal-image">
+            </div>
+            
+            <!-- Image Gallery Thumbnails -->
+            <div id="propertyImageGallery" class="image-gallery" style="display: none;">
+                <h3 style="color: var(--primary); margin: 20px 0 10px;">More Images</h3>
+                <div class="thumbnail-container" id="thumbnailContainer">
+                    <!-- Thumbnails will be added here -->
+                </div>
+            </div>
+            
+            <div class="property-info-contact">
+                <h3 id="modalPropertyPrice" style="color: var(--primary); margin-bottom: 10px;"></h3>
+                <div id="modalPropertyLocation" style="color: #666; margin-bottom: 10px;"></div>
+            </div>
+            
+            <div class="property-modal-details">
+                <div class="detail-item">
+                    <i class="fas fa-home"></i>
+                    <div>
+                        <strong>Property Type:</strong>
+                        <div id="modalPropertyType"></div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                        <strong>Bedrooms:</strong>
+                        <div id="modalPropertyBedrooms"></div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-bath"></i>
+                    <div>
+                        <strong>Bathrooms:</strong>
+                        <div id="modalPropertyBathrooms"></div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <strong>Date Added:</strong>
+                        <div id="modalPropertyDate"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="color: var(--primary); margin: 20px 0 10px;">Description</h3>
+            <p id="modalPropertyDescription"></p>
+            
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closePropertyModal()">Close</button>
+                <button class="btn btn-primary" onclick="contactAgentFromModal()">Contact Agent</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Agent Modal -->
+<div class="modal contact-form-modal" id="contactModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="contactModalTitle">Contact Agent</h2>
+            <button class="close-modal" onclick="closeContactModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="property-info-contact" id="contactPropertyInfo" style="display: none;">
+                <h4 style="margin-bottom: 10px;">Property Information</h4>
+                <p><strong>Property:</strong> <span id="contactPropertyTitle"></span></p>
+                <p><strong>Price:</strong> <span id="contactPropertyPrice"></span></p>
+            </div>
+            
+            <div class="success-message" id="contactSuccessMessage">
+                <i class="fas fa-check-circle"></i> Your message has been sent successfully! An agent will contact you soon.
+            </div>
+            
+            <form id="agentContactForm">
+                <div class="form-group">
+                    <label for="contactName">Your Name *</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Your Email *</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Your Phone Number *</label>
+                    <input type="tel" id="contactPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Your Message *</label>
+                    <textarea id="contactMessage" placeholder="I'm interested in this property. Please contact me for more information." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="contactMethod">Preferred Contact Method</label>
+                    <select id="contactMethod">
+                        <option value="phone">Phone Call</option>
+                        <option value="email">Email</option>
+                        <option value="whatsapp">WhatsApp</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeContactModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+    <script>
+    // Navigation functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        // Load properties from localStorage
+        let properties = JSON.parse(localStorage.getItem('gwagzTownProperties')) || [];
+        let agents = JSON.parse(localStorage.getItem('gwagzTownAgents')) || [];
+        
+        // Navigation click handler
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all sections
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(targetPage).classList.add('active');
+                
+                // If properties page is clicked, load properties
+                if (targetPage === 'properties' || targetPage === 'home') {
+                    loadProperties();
+                }
+                
+                // If agents page is clicked, load agents
+                if (targetPage === 'agents') {
+                    loadAgents();
+                }
+                
+                // Close mobile menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Hamburger menu toggle
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        // Function to load and display properties
+function loadProperties() {
+    // Load in Home section grid
+    const propertiesGrid = document.querySelector('#propertiesGrid');
+    // Load in Properties section grid
+    const propertiesGridAll = document.querySelector('#propertiesGridAll');
+    
+    // Array of grids to populate
+    const grids = [];
+    if (propertiesGrid) grids.push(propertiesGrid);
+    if (propertiesGridAll) grids.push(propertiesGridAll);
+    
+    if (grids.length === 0) return;
+    
+    // Clear existing content in all grids
+    grids.forEach(grid => {
+        grid.innerHTML = '';
+        
+        if (properties.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-home"></i>
+                    <h3>No Properties Available Yet</h3>
+                    <p>We're working on adding amazing properties in Gwagwalada. Check back soon!</p>
+                </div>
+            `;
+            return;
+        }
+    });
+    
+    if (properties.length === 0) return;
+    
+    // Display each property in all grids
+    properties.forEach(property => {
+        // Only show published properties
+        if (property.status !== 'published') return;
+        
+        // Create property card
+        const propertyCard = document.createElement('div');
+        propertyCard.className = 'property-card';
+        
+        // Format price with commas
+        const formattedPrice = new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            minimumFractionDigits: 0
+        }).format(parseInt(property.price));
+        
+        propertyCard.innerHTML = `
+            <div class="property-image" style="background-image: url('${property.images ? property.images[0] : ""}')">
+                <div class="property-price">${formattedPrice}</div>
+                ${property.images && property.images.length > 1 ? 
+                    `<div class="image-count-badge" style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem;">
+                        <i class="fas fa-images"></i> ${property.images.length}
+                    </div>` : ''
+                }
+            </div>
+            <div class="property-details">
+                <h3>${property.title}</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${property.location}</span>
+                </div>
+                <div class="property-features">
+                    <div class="feature">
+                        <i class="fas fa-bed"></i>
+                        <span>${property.bedrooms || 'N/A'} Bed</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bath"></i>
+                        <span>${property.bathrooms || 'N/A'} Bath</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-home"></i>
+                        <span>${property.type}</span>
+                    </div>
+                </div>
+                <p>${property.description.substring(0, 100)}...</p>
+                <div class="property-actions">
+                    <button class="btn btn-primary" onclick="viewProperty('${property.id}')">View Details</button>
+                    <button class="btn btn-outline" onclick="contactAgent('${property.id}')">Contact Agent</button>
+                </div>
+            </div>
+        `;
+        
+        // Add to all grids
+        grids.forEach(grid => {
+            if (!grid.querySelector('.empty-state')) {
+                const cardClone = propertyCard.cloneNode(true);
+                grid.appendChild(cardClone);
+            }
+        });
+    });
+}
+        // Function to load and display agents
+        function loadAgents() {
+            const agentsGrid = document.querySelector('#agents .agents-grid');
+            
+            if (!agentsGrid) return;
+            
+            // Clear existing content
+            agentsGrid.innerHTML = '';
+            
+            if (agents.length === 0) {
+                agentsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No Agents Available Yet</h3>
+                        <p>We're working on adding agents. Check back soon!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Display each agent
+            agents.forEach(agent => {
+                const agentCard = document.createElement('div');
+                agentCard.className = 'agent-card';
+                
+                agentCard.innerHTML = `
+                    <div class="agent-image" style="background-image: url('${agent.image}')"></div>
+                    <div class="agent-details">
+                        <h3>${agent.name}</h3>
+                        <div class="role">${agent.role}</div>
+                        <p>${agent.description.substring(0, 100)}...</p>
+                        <div class="agent-contact">
+                            <a href="tel:${agent.phone}"><i class="fas fa-phone"></i></a>
+                            <a href="mailto:${agent.email}"><i class="fas fa-envelope"></i></a>
+                            <a href="https://wa.me/${agent.phone.replace(/\D/g, '')}" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                `;
+                
+                agentsGrid.appendChild(agentCard);
+            });
+        }
+        
+        // Filter functionality
+        const applyFiltersBtn = document.getElementById('applyFiltersBtn');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        if (applyFiltersBtn) {
+            applyFiltersBtn.addEventListener('click', function() {
+                applyFilters();
+            });
+        }
+        
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', function() {
+                document.querySelectorAll('select').forEach(select => {
+                    select.selectedIndex = 0;
+                });
+                document.getElementById('searchInput').value = '';
+                loadProperties(); // Reload all properties
+            });
+        }
+        
+        if (searchBtn) {
+            searchBtn.addEventListener('click', function() {
+                const searchTerm = document.getElementById('searchInput').value;
+                if (searchTerm) {
+                    applyFilters();
+                }
+            });
+        }
+        
+        function applyFilters() {
+            const location = document.getElementById('location')?.value || '';
+            const priceRange = document.getElementById('price-range')?.value || '';
+            const propertyType = document.getElementById('property-type')?.value || '';
+            const bedrooms = document.getElementById('bedrooms')?.value || '';
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            
+            const properties = JSON.parse(localStorage.getItem('gwagzTownProperties')) || [];
+            let filteredProperties = properties.filter(property => property.status === 'published');
+            
+            // Apply filters
+            if (location) {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.location.toLowerCase().includes(location.toLowerCase())
+                );
+            }
+            
+            if (propertyType) {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.type === propertyType
+                );
+            }
+            
+            if (bedrooms) {
+                filteredProperties = filteredProperties.filter(property => 
+                    parseInt(property.bedrooms) >= parseInt(bedrooms)
+                );
+            }
+            
+            if (priceRange) {
+                filteredProperties = filteredProperties.filter(property => {
+                    const price = parseInt(property.price);
+                    if (priceRange === '5000000+') return price >= 5000000;
+                    
+                    const [min, max] = priceRange.split('-').map(num => parseInt(num));
+                    return price >= min && price <= max;
+                });
+            }
+            
+            if (searchTerm) {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.title.toLowerCase().includes(searchTerm) ||
+                    property.description.toLowerCase().includes(searchTerm) ||
+                    property.location.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Display filtered properties
+            const propertiesGrid = document.querySelector('#propertiesGrid');
+            if (!propertiesGrid) return;
+            
+            propertiesGrid.innerHTML = '';
+            
+            if (filteredProperties.length === 0) {
+                propertiesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-home"></i>
+                        <h3>No Properties Found</h3>
+                        <p>Try adjusting your filters or search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProperties.forEach(property => {
+                const formattedPrice = new Intl.NumberFormat('en-NG', {
+                    style: 'currency',
+                    currency: 'NGN',
+                    minimumFractionDigits: 0
+                }).format(parseInt(property.price));
+                
+                const propertyCard = document.createElement('div');
+                propertyCard.className = 'property-card';
+                const propertyImage = property.images ? property.images[0] : property.image;
+                propertyCard.innerHTML = `
+                    <div class="property-image" style="background-image: url('${propertyImage}')">
+                        <div class="property-price">${formattedPrice}</div>
+                        ${property.images && property.images.length > 1 ? 
+                            `<div class="image-count-badge" style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem;">
+                                <i class="fas fa-images"></i> ${property.images.length}
+                            </div>` : ''
+                        }
+                    </div>
+                    <div class="property-details">
+                        <h3>${property.title}</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${property.location}</span>
+                        </div>
+                        <div class="property-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>${property.bedrooms || 'N/A'} Bed</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>${property.bathrooms || 'N/A'} Bath</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-home"></i>
+                                <span>${property.type}</span>
+                            </div>
+                        </div>
+                        <p>${property.description.substring(0, 100)}...</p>
+                        <div class="property-actions">
+                            <button class="btn btn-primary" onclick="viewProperty('${property.id}')">View Details</button>
+                            <button class="btn btn-outline" onclick="contactAgent('${property.id}')">Contact Agent</button>
+                        </div>
+                    </div>
+                `;
+                
+                propertiesGrid.appendChild(propertyCard);
+            });
+        }
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // Agent contact form submission
+        document.getElementById('agentContactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('contactSuccessMessage').style.display = 'block';
+            setTimeout(function() {
+                closeContactModal();
+                document.getElementById('contactSuccessMessage').style.display = 'none';
+            }, 3000);
+        });
+        
+        // Load properties when page loads
+        loadProperties();
+    });
+    
+    // Global functions for property actions
+    let currentPropertyId = null;
+    let currentProperty = null;
+
+    // View property details
+    function viewProperty(propertyId) {
+        const properties = JSON.parse(localStorage.getItem('gwagzTownProperties')) || [];
+        const property = properties.find(p => p.id == propertyId);
+        
+        if (!property) {
+            alert('Property not found!');
+            return;
+        }
+        
+        // Store current property
+        currentPropertyId = propertyId;
+        currentProperty = property;
+        
+        // Format price
+        const formattedPrice = new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            minimumFractionDigits: 0
+        }).format(parseInt(property.price));
+        
+        // Format date
+        const dateAdded = new Date(property.dateAdded);
+        const formattedDate = dateAdded.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Get all images
+        const propertyImages = property.images || [property.image];
+        
+        // Set main image
+        document.getElementById('modalPropertyImage').src = propertyImages[0];
+        
+        // Update price and location
+        document.getElementById('modalPropertyPrice').textContent = formattedPrice;
+        document.getElementById('modalPropertyLocation').innerHTML = `
+            <i class="fas fa-map-marker-alt"></i> ${property.location}
+        `;
+        
+        // Update other details
+        document.getElementById('modalPropertyTitle').textContent = property.title;
+        document.getElementById('modalPropertyType').textContent = property.type;
+        document.getElementById('modalPropertyBedrooms').textContent = property.bedrooms || 'N/A';
+        document.getElementById('modalPropertyBathrooms').textContent = property.bathrooms || 'N/A';
+        document.getElementById('modalPropertyDate').textContent = formattedDate;
+        document.getElementById('modalPropertyDescription').textContent = property.description;
+        
+        // Update the title to show image count
+        const imagesCount = propertyImages.length;
+        const titleElement = document.getElementById('modalPropertyTitle');
+        titleElement.innerHTML = `${property.title} <span class="images-count-badge">${imagesCount} image${imagesCount > 1 ? 's' : ''}</span>`;
+        
+        // Clear and populate image gallery if there are multiple images
+        const thumbnailContainer = document.getElementById('thumbnailContainer');
+        const galleryElement = document.getElementById('propertyImageGallery');
+        
+        thumbnailContainer.innerHTML = '';
+        
+        if (propertyImages.length > 1) {
+            galleryElement.style.display = 'block';
+            
+            propertyImages.forEach((image, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = image;
+                thumbnail.alt = `Property image ${index + 1}`;
+                thumbnail.className = 'thumbnail';
+                if (index === 0) thumbnail.classList.add('active');
+                
+                thumbnail.addEventListener('click', function() {
+                    // Update main image
+                    document.getElementById('modalPropertyImage').src = image;
+                    
+                    // Update active thumbnail
+                    document.querySelectorAll('.thumbnail').forEach(thumb => {
+                        thumb.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+                
+                thumbnailContainer.appendChild(thumbnail);
+            });
+        } else {
+            galleryElement.style.display = 'none';
+        }
+        
+        // Show modal
+        document.getElementById('propertyModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close property modal
+    function closePropertyModal() {
+        document.getElementById('propertyModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+        currentPropertyId = null;
+        currentProperty = null;
+    }
+
+    // Contact agent
+    function contactAgent(propertyId = null) {
+        if (propertyId) {
+            const properties = JSON.parse(localStorage.getItem('gwagzTownProperties')) || [];
+            const property = properties.find(p => p.id == propertyId);
+            
+            if (property) {
+                currentPropertyId = propertyId;
+                currentProperty = property;
+                
+                // Format price
+                const formattedPrice = new Intl.NumberFormat('en-NG', {
+                    style: 'currency',
+                    currency: 'NGN',
+                    minimumFractionDigits: 0
+                }).format(parseInt(property.price));
+                
+                // Update contact modal with property info
+                document.getElementById('contactPropertyTitle').textContent = property.title;
+                document.getElementById('contactPropertyPrice').textContent = formattedPrice;
+                document.getElementById('contactPropertyInfo').style.display = 'block';
+                document.getElementById('contactModalTitle').textContent = `Contact Agent: ${property.title}`;
+            }
+        } else {
+            // General contact
+            document.getElementById('contactPropertyInfo').style.display = 'none';
+            document.getElementById('contactModalTitle').textContent = 'Contact Us';
+            currentPropertyId = null;
+            currentProperty = null;
+        }
+        
+        // Show contact modal
+        document.getElementById('contactModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Contact agent from modal
+    function contactAgentFromModal() {
+        closePropertyModal();
+        contactAgent(currentPropertyId);
+    }
+
+    // Close contact modal
+    function closeContactModal() {
+        document.getElementById('contactModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+        document.getElementById('agentContactForm').reset();
+        document.getElementById('contactSuccessMessage').style.display = 'none';
+        currentPropertyId = null;
+        currentProperty = null;
+    }
+</script>
+</body>
+</html>
